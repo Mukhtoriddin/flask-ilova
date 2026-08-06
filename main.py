@@ -10,5 +10,14 @@ def bosh_sahifa():
 def salom(ism):
     return f"<h2>Assalomu alaykum, {ism}!</h2>"
 
+
+from datetime import datetime
+
+@app.route("/vaqt")
+def vaqt():
+    hozir = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    return f"<h2>Hozirgi vaqt: {hozir}</h2>"
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
